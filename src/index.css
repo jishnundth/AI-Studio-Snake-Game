@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Share Tech Mono", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Silkscreen", "VT323", sans-serif;
+  --font-mono: "VT323", monospace;
+}
+
+@keyframes bar-rise {
+  0% { height: 3px; }
+  100% { height: 16px; }
+}
+
+.animate-bar-rise-1 {
+  animation: bar-rise 0.4s ease-in-out infinite alternate;
+}
+
+.animate-bar-rise-2 {
+  animation: bar-rise 0.6s ease-in-out infinite alternate;
+}
+
+.animate-bar-rise-3 {
+  animation: bar-rise 0.5s ease-in-out infinite alternate;
+}
+
+/* Screen Tearing & Noise Animations */
+@keyframes screen-tear {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(-3deg);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: skew(1deg);
+  }
+  40% {
+    clip-path: inset(15% 0 80% 0);
+    transform: skew(-2deg);
+  }
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: skew(3deg);
+  }
+  80% {
+    clip-path: inset(3% 0 92% 0);
+    transform: skew(-1deg);
+  }
+  100% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(-3deg);
+  }
+}
+
+@keyframes static-noise {
+  0%, 100% { background-position: 0px 0px; }
+  10% { background-position: -100px 50px; }
+  20% { background-position: 150px -10px; }
+  30% { background-position: -25px 75px; }
+  45% { background-position: 50px -120px; }
+  60% { background-position: -150px -50px; }
+  75% { background-position: 120px 150px; }
+  90% { background-position: -80px -80px; }
+}
+
+@keyframes rgb-shift {
+  0%, 100% {
+    text-shadow: 3px 0 0 rgba(0, 240, 255, 0.8), -3px 0 0 rgba(255, 0, 127, 0.8);
+    transform: translate(0, 0);
+  }
+  20% {
+    text-shadow: -2px 1px 0 rgba(0, 240, 255, 0.85), 2px -1px 0 rgba(255, 0, 127, 0.85);
+    transform: translate(-1px, 0.5px);
+  }
+  40% {
+    text-shadow: 4px -1px 2px rgba(0, 240, 255, 0.9), -4px 1px 2px rgba(255, 0, 127, 0.9);
+    transform: translate(1.5px, -1px);
+  }
+  60% {
+    text-shadow: -3px -1px 0 rgba(0, 240, 255, 0.7), 3px 1px 0 rgba(255, 0, 127, 0.7);
+    transform: translate(-0.5px, 1px);
+  }
+  80% {
+    text-shadow: 2px 2px 0 rgba(0, 240, 255, 0.8), -2px -2px 0 rgba(255, 0, 127, 0.8);
+    transform: translate(1px, -0.5px);
+  }
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.965; }
+  50% { opacity: 0.94; }
+  100% { opacity: 0.98; }
+}
+
+.animate-screen-tear {
+  animation: screen-tear 2s steps(8) infinite;
+}
+
+.animate-rgb-shift {
+  animation: rgb-shift 0.8s steps(4) infinite;
+}
+
+.animate-crt-flicker {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Static Overlay Grid patterns */
+.glitch-static {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  background-size: 100% 4px;
+}
+
+.glitch-noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
+  animation: static-noise 0.25s steps(3) infinite;
+}
+
+/* Standard cyberpunk styles */
+.cyber-glow {
+  box-shadow: 0 0 15px var(--glow-color);
+}
+
+.glow-text {
+  text-shadow: 0 0 8px var(--glow-color);
+}
+
+/* Extreme Glitch Text Animation */
+@keyframes hud-glitch {
+  0%, 100% {
+    text-shadow: 3px 0 0 #00f0ff, -3px 0 0 #ff007f;
+    transform: translate(0, 0);
+  }
+  20% {
+    text-shadow: -2.5px -0.5px 0 #00f0ff, 2.5px 0.5px 0 #ff007f;
+    transform: translate(-1px, 0.5px);
+  }
+  40% {
+    text-shadow: 1.5px 1.5px 0 #00f0ff, -1.5px -1.5px 0 #ff007f;
+    transform: translate(1px, -1px);
+  }
+  60% {
+    text-shadow: -4px 0 1px #00f0ff, 4px 0 1px #ff007f;
+    transform: translate(-1px, 1px);
+  }
+  80% {
+    text-shadow: 2px -1.5px 0 #00f0ff, -2px 1.5px 0 #ff007f;
+    transform: translate(1.5px, -0.5px);
+  }
+}
+
+.animate-hud-glitch {
+  animation: hud-glitch 0.6s steps(4) infinite;
+}
+
+/* Custom scrollbars for Glitch terminal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff007f;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+}
